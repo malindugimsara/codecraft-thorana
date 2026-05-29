@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Story Page</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Sinhala:wght@400;600&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="container1">
+
+    <!-- Close Button -->
+    <a href="../index.html" class="close-btn" title="Close">&#10006;</a>
+
+    <div class="logo-header">
+      <img src="../images/123.png" alt="Logo">
+      <div class="main-title">ඉදිරිපත් කරන ඩිජිටල් තොරණ</div>
+    </div>
+
+    <div class="top-bar">
+      <div class="views">7</div>
+    </div>
+
+    <div class="circle-wrapper">
+      <div class="gif-border">
+        <img src="../images/bor.gif" alt="">
+      </div>
+      <div class="circle-container" id="imageContainer">
+        <img src="../images/a7.gif" alt="Story Image">
+        <div class="play-button play" id="playBtn"></div>
+      </div>
+    </div>
+
+    <audio id="storyAudio" src="../audio/7.mp3"></audio>
+
+    <div class="buttons">
+      <a href="page6.html"><button class="action-button">පෙර කොටුවට</button></a>
+      <a href="../index.html"><button class="action-button">තොරණ වෙත</button></a>
+    </div>
+
+    <!-- Divider -->
+    <div class="divider"></div>
+
+    <!-- Social Media Icons (Font Awesome) -->
+    <div class="social-share">
+      <a href="https://www.facebook.com/athukoralagroup.lk/" class="social-icon fb" target="_blank">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      <a href="https://athukoralagroup.com/" class="social-icon web" target="_blank">
+        <i class="fas fa-globe"></i>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    const playButton = document.getElementById('playBtn');
+    const audio = document.getElementById('storyAudio');
+    const imageContainer = document.getElementById('imageContainer');
+
+    playButton.addEventListener('click', (e) => {
+      e.stopPropagation();
+      audio.play();
+      playButton.style.display = 'none';
+    });
+
+    imageContainer.addEventListener('click', () => {
+      if (!audio.paused) {
+        audio.pause();
+        playButton.style.display = 'flex';
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      playButton.style.display = 'flex';
+    });
+  </script>
+
+</body>
+
+</html>

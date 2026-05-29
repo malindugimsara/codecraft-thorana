@@ -1,0 +1,476 @@
+/* ─── Base Styles & Fonts ───────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Sinhala:wght@400;600&display=swap");
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: "Noto Sans Sinhala", Arial, sans-serif;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Blurred Background & Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("../images/bgthorana.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: blur(12px) brightness(0.85);
+  transform: scale(1.1);
+  z-index: -2;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: -1;
+}
+
+/* ─── Ambient Particles ────────────────────────────────── */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffe49a;
+  opacity: 0;
+  animation: drift linear infinite;
+}
+.particle:nth-child(1) {
+  width: 3px;
+  height: 3px;
+  left: 12%;
+  animation-duration: 9s;
+  animation-delay: 0s;
+}
+.particle:nth-child(2) {
+  width: 2px;
+  height: 2px;
+  left: 28%;
+  animation-duration: 13s;
+  animation-delay: 1.5s;
+}
+.particle:nth-child(3) {
+  width: 4px;
+  height: 4px;
+  left: 47%;
+  animation-duration: 10s;
+  animation-delay: 3s;
+}
+.particle:nth-child(4) {
+  width: 2px;
+  height: 2px;
+  left: 65%;
+  animation-duration: 14s;
+  animation-delay: 0.8s;
+}
+.particle:nth-child(5) {
+  width: 3px;
+  height: 3px;
+  left: 81%;
+  animation-duration: 11s;
+  animation-delay: 2.2s;
+}
+
+@keyframes drift {
+  0% {
+    opacity: 0;
+    bottom: -10px;
+    transform: translateX(0) scale(0.8);
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    bottom: 100vh;
+    transform: translateX(30px) scale(1.2);
+  }
+}
+
+/* ─── Header & Logo ────────────────────────────────────── */
+.logo-header {
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 30px;
+  width: 100%;
+  z-index: 1;
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.header-logo {
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.main-title {
+  font-family: "Cinzel", serif;
+  font-size: 35px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  background: linear-gradient(135deg, #FFDF00, #DAA520);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 0 10px rgba(50, 205, 50, 0.3);
+}
+
+.sub-title {
+  font-family: "Noto Sans Sinhala", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+  display: block;
+}
+
+.header-divider {
+  width: 150px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #22c55e, transparent);
+  margin: 15px auto 0;
+}
+
+.group-info {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 10px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.group-info a {
+  color: white;
+  text-decoration: none;
+  opacity: 0.8;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.group-info a:hover {
+  opacity: 1;
+  color: #22c55e;
+}
+
+/* ─── Story Content ────────────────────────────────────── */
+.story-wrapper {
+  max-width: 1000px;
+  width: 100%;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+.story-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 183, 0, 0.3);
+  box-shadow:
+    0 0 15px rgba(255, 183, 0, 0.1),
+    0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.story-image {
+  flex: 1;
+  max-width: 45%;
+}
+.story-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 183, 0, 0.2);
+}
+.story-text {
+  flex: 1;
+  max-width: 50%;
+}
+
+.chapter-subtitle {
+  color: #e74c3c;
+  font-size: 13px;
+  letter-spacing: 1px;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10px;
+}
+.chapter-title {
+  color: #ffcc00;
+  font-size: 32px;
+  margin: 0 0 20px 0;
+}
+.chapter-content {
+  color: #cccccc;
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* ─── Navigation & Close ───────────────────────────────── */
+.close-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #ff5555, #cc1a1a);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  z-index: 1000;
+  transition: 0.3s;
+}
+.close-btn:hover {
+  transform: scale(1.1) rotate(90deg);
+  background: #ff2222;
+}
+
+.navigation-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 40px 0;
+}
+.nav-btn {
+  text-decoration: none;
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #d35400, #e74c3c);
+  color: #fff;
+}
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ─── Updated Footer Styles ───────────────────────────── */
+.full-footer {
+  width: 100%;
+  margin-top: 40px; /* ඉහළින් තිබූ විශාල ඉඩ අඩු කරන ලදී */
+  padding: 15px 20px; /* Padding එක 40px සිට 15px දක්වා අඩු කරන ලදී */
+  background: rgba(0, 0, 0, 0.8); /* වඩාත් පාරාන්ධ කර පසුබිම වසා දැමීමට */
+  border-top: 1px solid rgba(255, 183, 0, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-logo img {
+  width: 45px; /* ලාංඡනයේ විශාලත්වය 70px සිට 45px දක්වා අඩු කරන ලදී */
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 10px rgba(255, 183, 0, 0.3);
+  margin-bottom: 5px; /* පරතරය අඩු කරන ලදී */
+}
+
+.contact-text {
+  font-size: 12px;
+  color: #ffb700; /* රන්වන් පාටින් */
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.social-share {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* අයිකන අතර පරතරය අඩු කරන ලදී */
+}
+
+.social-icon {
+  width: 35px; /* අයිකන ප්‍රමාණය 45px සිට 35px දක්වා අඩු කරන ලදී */
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 183, 0, 0.3);
+  color: #fff;
+  font-size: 14px; /* අයිකන ඇතුළත Font ප්‍රමාණය අඩු කරන ලදී */
+  transition: 0.3s;
+}
+.last-text {
+    text-align: center;
+    font-size: 14px;
+    color: #e7e407; /* Muted gray */
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-family: 'Arial', sans-serif; /* Add a Sinhala supported font here if needed */
+    letter-spacing: 0.5px;
+}
+
+/* ─── Mobile Responsive (Optimized for Mobile-First) ────────────────── */
+@media (max-width: 768px) {
+  /* 1. Header & Typography Adjustments */
+  .header-top {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .header-logo {
+    width: 60px; /* ෆෝන් එකට ගැලපෙන සේ ලාංඡනය කුඩා කිරීම */
+    height: 60px;
+  }
+  
+  .main-title {
+    font-size: 24px; /* Title එකේ සයිස් එක ෆෝන් තිරයට ගැලපෙන ලෙස අඩු කිරීම */
+  }
+  
+  .sub-title {
+    font-size: 15px;
+  }
+  
+  .group-info {
+    flex-direction: row; /* Column වෙනුවට Row එකේම තියාගෙන wrap වීම */
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  /* 2. Story Content Layout & Spacing */
+  .story-wrapper {
+    padding: 0 15px; /* දෙපැත්තේ ඉඩ ටිකක් අඩු කිරීම (Screen space ඉතිරි කිරීමට) */
+  }
+
+  .story-content,
+  .story-content.reverse {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px; /* 40px සිට 20px දක්වා අඩු කිරීම (Mobile වලට 40px වැඩියි) */
+    gap: 20px; /* 50px සිට 20px දක්වා පරතරය අඩු කිරීම */
+    border-radius: 15px;
+    margin-right: 15px;
+    margin-left: 10px;
+  }
+
+  .story-image,
+  .story-text {
+    max-width: 100%;
+  }
+
+  .chapter-title {
+    font-size: 22px; /* ෆෝන් එකෙන් කියවීමට පහසු ප්‍රමාණයට සෑදීම */
+    margin-bottom: 15px;
+  }
+
+  .chapter-content {
+    font-size: 14.5px; /* අකුරු ප්‍රමාණය සහ පේළි අතර පරතරය (Line-height) කියවීමට පහසු කිරීම */
+    line-height: 1.6;
+    text-align: left; /* Mobile වල justify වලට වඩා left align කියවන්න පහසුයි */
+  }
+
+  /* 3. Navigation & Close Buttons */
+  .close-btn {
+    top: 15px;
+    right: 20px;
+    width: 30px; /* අයිකනය මඳක් කුඩා කිරීම */
+    height: 30px;
+    font-size: 14px;
+  }
+
+ .navigation-buttons {
+    display: flex;
+    flex-direction: row; 
+    justify-content: center; /* ඇතුළේ තියෙන බටන් ටික මැදට ගන්නවා */
+    gap: 30px; 
+    width: 70%;
+    
+    /* මුළු කොටසම පිටුවේ මැදට ගන්න මේ පේළි එකතු කරන්න */
+    margin: 30px auto; /* උඩින් යටින් 30px ඉඩක් තියලා, දෙපැත්තෙන් auto දාලා මැදට ගනී */
+}
+
+  .btn-primary, 
+  .btn-secondary {
+    flex: 1; /* බටන් දෙකටම සමාන පළලක් (50% බැගින්) ලබා දෙයි */
+    width: auto;
+    padding: 12px 10px; /* එක පේළියේ බටන් 2ක් තියෙන නිසා padding ටිකක් අඩු කර ඇත */
+    font-size: 14px; /* ෆෝන් එකට ගැලපෙන්න අකුරු මඳක් කුඩා කර ඇත */
+    border-radius: 30px;
+    box-sizing: border-box;
+    text-align: center;
+    white-space: nowrap; /* අකුරු පේළි දෙකකට කැඩීම වළක්වයි */
+  }
+
+  /* Touch Effects (ඔබන විට එබෙන ස්වභාවය) */
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: scale(0.96);
+  }
+
+  /* 4. Footer Adjustments */
+  .social-share {
+    flex-direction: row; /* Social icons යටට වැටෙන්නේ නැතිව එක පේළියේ තබා ගැනීම */
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  
+  .contact-text {
+    flex-direction: column; /* Contact විස්තරය පැහැදිලිව පේළි දෙකකට කැඩීම */
+    gap: 5px;
+  }
+  
+}
+
+/* ඉතා කුඩා තිර සඳහා (Extra Small Devices - e.g. iPhone SE) */
+@media (max-width: 380px) {
+  .main-title {
+    font-size: 20px;
+  }
+  .story-content {
+    padding: 25px;
+  }
+}
