@@ -289,50 +289,56 @@ body::after {
 }
 
 /* ─── Updated Footer Styles ───────────────────────────── */
+/* ==================================
+   Footer Section Styles
+================================== */
 .full-footer {
   width: 100%;
-  margin-top: 40px; /* ඉහළින් තිබූ විශාල ඉඩ අඩු කරන ලදී */
-  padding: 15px 20px; /* Padding එක 40px සිට 15px දක්වා අඩු කරන ලදී */
-  background: rgba(0, 0, 0, 0.8); /* වඩාත් පාරාන්ධ කර පසුබිම වසා දැමීමට */
+  margin-top: 40px; 
+  padding: 25px 20px 15px 20px; /* උඩින් සහ යටින් ඉඩ ප්‍රමාණවත් ලෙස */
+  background: rgba(10, 10, 10, 0.95); /* වඩාත් අඳුරු සහ පැහැදිලි පසුබිමක් */
   border-top: 1px solid rgba(255, 183, 0, 0.3);
   backdrop-filter: blur(8px);
+  box-sizing: border-box; /* පිටුවෙන් එළියට පැනීම වැළැක්වීමට */
 }
 
 .footer-inner {
   max-width: 1100px;
   margin: 0 auto;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* සියල්ල හරියටම මැදට ගැනීමට */
+  justify-content: center;
 }
 
 .footer-logo img {
-  width: 45px; /* ලාංඡනයේ විශාලත්වය 70px සිට 45px දක්වා අඩු කරන ලදී */
-  height: 45px;
+  width: 50px; 
+  height: 50px;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 0 10px rgba(255, 183, 0, 0.3);
-  margin-bottom: 5px; /* පරතරය අඩු කරන ලදී */
+  box-shadow: 0 0 10px rgba(255, 183, 0, 0.4);
+  margin-bottom: 8px; 
 }
 
 .contact-text {
-  font-size: 12px;
+  font-size: 13px;
   color: #ffb700; /* රන්වන් පාටින් */
-  margin: 10px 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+  margin-bottom: 15px;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 0.5px;
 }
 
 .social-share {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px; /* අයිකන අතර පරතරය අඩු කරන ලදී */
+  gap: 15px; /* අයිකන අතර පරතරය */
+  margin-bottom: 20px; /* අයිකන සහ යටින්ම ඇති අකුරු අතර පරතරය */
 }
 
 .social-icon {
-  width: 35px; /* අයිකන ප්‍රමාණය 45px සිට 35px දක්වා අඩු කරන ලදී */
-  height: 35px;
+  width: 38px; 
+  height: 38px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -341,17 +347,28 @@ body::after {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 183, 0, 0.3);
   color: #fff;
-  font-size: 14px; /* අයිකන ඇතුළත Font ප්‍රමාණය අඩු කරන ලදී */
-  transition: 0.3s;
+  font-size: 15px; 
+  transition: all 0.3s ease;
 }
-.last-text {
-    text-align: center;
-    font-size: 14px;
-    color: #e7e407; /* Muted gray */
-    margin-top: 20px;
-    margin-bottom: 20px;
-    font-family: 'Arial', sans-serif; /* Add a Sinhala supported font here if needed */
-    letter-spacing: 0.5px;
+
+/* Social Icons Hover Effect */
+.social-icon:hover {
+  background: #ffb700; /* මවුස් එක ගෙන ගිය විට රන්වන් පාට වීම */
+  color: #000;
+  transform: translateY(-3px); /* මඳක් ඉහළට එසවීම */
+  box-shadow: 0 5px 15px rgba(255, 183, 0, 0.5);
+}
+
+/* --- Footer Design Credit (Subtle Look) --- */
+.last-text1 {
+  font-size: 11px; 
+  color: rgba(255, 255, 255, 0.3); /* සුදු පාට බොඳ කර ඇත */
+  font-family: 'Poppins', sans-serif; 
+  font-weight: 300; 
+  letter-spacing: 1.5px; 
+  text-transform: uppercase; /* අකුරු කැපිටල් කිරීම (වඩාත් වෘත්තීය පෙනුමක් සඳහා) */
+  user-select: none; 
+  /* (මෙතැනින් 'position: fixed' ඉවත් කර ඇත, එවිට මෙය Footer එක ඇතුළේම ලස්සනට පිහිටයි) */
 }
 
 /* ─── Mobile Responsive (Optimized for Mobile-First) ────────────────── */
