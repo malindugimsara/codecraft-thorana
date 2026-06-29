@@ -252,7 +252,7 @@
   </div>
 
   <div style="display: none;">
-    <img id="img-down" src="images/down.webp">
+    <img id="img-down" src="images/down.jpg">
     <img id="img-center" src="images/budda.webp">
     <img id="img-1" src="images/aa1.webp">
     <img id="img-2" src="images/aa2.webp">
@@ -291,6 +291,18 @@
   // Full Story බොත්තම සින්දුව නතර නොවී වැඩ කිරීමට අදාළ කොටස
     const storyModal = document.getElementById("storyModal");
     const storyFrame = document.getElementById("storyFrame");
+
+    document.addEventListener("visibilitychange", function() {
+        const audio = document.getElementById("my-audio");
+        
+        if (document.hidden) {
+            // වෙනත් tab එකකට හෝ වෙනත් app එකකට ගිය විට audio එක pause වේ
+            audio.pause();
+        } else {
+            // නැවත tab එකට පැමිණි විට audio එක play වේ
+            audio.play();
+        }
+    });
 
     document.getElementById("fullStoryBtn").addEventListener("click", function () {
       storyFrame.src = "test/page1.html"; // කතා පිටුව පසුබිමේ ප්ලේ වන අතරතුර රාමුවට ලෝඩ් කරයි
